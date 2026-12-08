@@ -1,15 +1,78 @@
 # Virtual environments
-.venv/
 venv/
+.venv/
+env/
+ENV/
 
-# Python cache
+# Python cache files
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# API keys and secrets
+# Environment variables and API keys
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+.streamlit/secrets.toml
 
-# IDE settings
+# VS Code settings
 .vscode/
+
+# PyCharm settings
+.idea/
+
+# Python build and distribution files
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing and coverage files
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Log files
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Windows system files
+Thumbs.db
+desktop.ini
+
+# Mac system files
+.DS_Store
+
+# Python analysis cache
+.mypy_cache/
+.ruff_cache/
+
+# Playwright generated files
+playwright-report/
+test-results/
+playwright/.cache/
+
+# AI model files
+*.safetensors
+*.gguf
+*.onnx
+*.pth
+*.ckpt
+
+# AI cache directories
+.cache/
+huggingface_cache/

@@ -1,0 +1,138 @@
+Image 1:
+----------
+{
+  "image_title": "The Soul of Tamil Culture",
+  "framework": "SCALE",
+  "Subject": {
+    "main_subject": "A traditional Tamil family celebrating the Pongal harvest festival",
+    "characters": [
+      "A Tamil man wearing a traditional white veshti with a golden border and white cotton shirt",
+      "A Tamil woman wearing a vibrant maroon Kanchipuram silk saree, traditional gold jewellery and jasmine flowers in her hair",
+      "Children wearing colourful traditional pavadai sattai and veshti",
+      "Grandparents smiling proudly and blessing the family"
+    ],
+    "cultural_elements": [
+      "Traditional decorated clay Pongal pot",
+      "Fresh sugarcane",
+      "Colourful pulli kolam",
+      "Brass kuthuvilakku",
+      "Banana leaves",
+      "Turmeric plants",
+      "Decorated native Tamil cattle"
+    ]
+  },
+  "Composition": {
+    "camera_angle": "Eye-level wide-angle cinematic shot",
+    "framing": "Balanced composition following the rule of thirds",
+    "foreground": "An intricate colourful kolam and a decorated clay pot with overflowing Pongal",
+    "midground": "Tamil family gathered around the traditional wood-fired stove",
+    "background": "Traditional tiled-roof houses, coconut trees, green paddy fields and a distant Tamil temple gopuram",
+    "depth_of_field": "Sharp focus on the family and Pongal pot with a softly blurred distant background",
+    "aspect_ratio": "16:9"
+  },
+  "Action": {
+    "primary_action": "Milk and rice overflowing from the clay pot as the entire family joyfully celebrates Pongalo Pongal",
+    "secondary_actions": [
+      "The mother stirring the Pongal with a wooden ladle",
+      "The father holding freshly harvested sugarcane",
+      "Children clapping their hands with excitement",
+      "Grandparents offering prayers to the rising sun"
+    ],
+    "natural_movements": [
+      "Steam gently rising from the Pongal pot",
+      "Jasmine flowers and saree fabric moving in the morning breeze",
+      "Soft smoke rising from the traditional firewood stove",
+      "Coconut leaves swaying gently"
+    ]
+  },
+  "Location": {
+    "country": "India",
+    "state": "Tamil Nadu",
+    "setting": "A beautiful traditional village near Thanjavur",
+    "environment": "An open courtyard of a traditional Tamil ancestral house surrounded by agricultural farmland",
+    "season": "Thai month during the January harvest festival",
+    "time_of_day": "Early morning during sunrise",
+    "weather": "Pleasant winter morning with gentle mist and warm sunlight"
+  },
+  "Aesthetic": {
+    "visual_style": "Ultra-photorealistic cinematic cultural photography",
+    "lighting": "Warm golden sunrise with soft natural shadows and volumetric sun rays",
+    "colour_palette": [
+      "Turmeric yellow",
+      "Deep maroon",
+      "Emerald green",
+      "Traditional gold",
+      "Terracotta brown",
+      "Natural ivory white"
+    ],
+    "mood": "Happiness, gratitude, prosperity, family bonding, spirituality and Tamil cultural pride",
+    "camera_lens": "35mm professional photography lens",
+    "texture_details": "Realistic skin textures, detailed silk saree patterns, authentic jewellery, natural clay textures and individual rice grains",
+    "image_quality": "8K-level detail, HDR, professional colour grading and realistic proportions",
+    "cultural_authenticity": "Preserve authentic Tamil facial features, traditional clothing, architecture, agricultural lifestyle and festival customs"
+  },
+  "negative_prompt": [
+    "Cartoon appearance",
+    "Artificial facial expressions",
+    "Modern western clothing",
+    "Modern city buildings",
+    "Plastic decorations",
+    "Incorrect cultural representation",
+    "Distorted faces",
+    "Extra fingers",
+    "Extra limbs",
+    "Duplicate characters",
+    "Unnatural body proportions",
+    "Oversaturated colours",
+    "Blurry details",
+    "Text",
+    "Watermarks",
+    "Logos"
+  ]
+}
+
+
+Image 2:
+---------
+Existing value
+"time_of_day": "Early morning during sunrise"
+
+Replace with
+"time_of_day": "Late afternoon golden hour, with the sun low on the horizon, casting long golden shadows across the courtyard, illuminating the sugarcane leaves, reflecting beautifully on the traditional gold jewellery and creating a warm amber atmosphere"
+
+image 3:
+---------
+Existing value:
+"camera_angle": "Eye-level wide-angle cinematic shot"
+
+Replace with:
+"camera_angle": "Cinematic low-angle close-up shot from the height of the clay Pongal pot, focusing on the overflowing milk, rising steam, turmeric leaves tied around the pot and glowing firewood underneath, with the family's joyful expressions softly visible in the background, creating an immersive and emotionally powerful perspective"
+
+
+Video :
+----------
+"motion": {
+  "subject_motion": "Milk gradually boils over the decorated clay Pongal pot, creating natural white bubbles and flowing gently down its sides. Steam rises gracefully into the air. The mother gently stirs the Pongal using a wooden ladle, the father smiles proudly, children clap their hands joyfully, and grandparents offer prayers with folded hands. The family celebrates together by saying 'Pongalo Pongal!' with natural facial expressions and realistic body movements.",
+  "camera_move": "Begin with a cinematic wide-angle shot capturing the entire Tamil family and slowly move forward towards the overflowing Pongal pot using a smooth dolly-in movement. Gradually shift focus from the joyful family to the boiling milk and rising steam, ending with a detailed cinematic close-up without any sudden cuts or transitions.",
+  "environment_motion": "Sugarcane leaves and coconut trees sway gently in the breeze, the mother's silk saree and jasmine flowers move naturally, firewood flames flicker beneath the clay pot, thin smoke rises gently, and sunlight reflects softly on traditional gold jewellery.",
+  "audio": {
+    "dialogue": "பொங்கலோ பொங்கல்!",
+    "language": "Tamil",
+    "voice_style": "Natural, joyful Tamil family voices celebrating together",
+    "background_music": "Soft traditional Tamil Nadaswaram and Thavil instrumental music",
+    "ambient_sound": "Birds chirping, firewood crackling, boiling milk and gentle village breeze"
+  },
+  "consistency": "Preserve the original character identities, facial features, clothing, surroundings, cultural elements, lighting and colour palette throughout the video.",
+  "avoid_motion": [
+    "Unnatural body movements",
+    "Face morphing",
+    "Extra fingers or limbs",
+    "Sudden camera movements",
+    "Character disappearance",
+    "Unrealistic liquid movement",
+    "Background distortion",
+    "Scene changes",
+    "Text and subtitles"
+  ],
+  "duration_seconds": 5
+}

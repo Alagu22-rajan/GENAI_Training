@@ -1,0 +1,15 @@
+Q01 pass
+Q02 pass
+Q03 pass
+Q04 pass
+Q05 pass
+Q06 pass
+Q07 pass
+Q08 pass
+Q09 pass
+Q10 pass
+Q11 pass
+Q12 pass
+Q13 pass
+Q14 pass
+{'total': 14, 'passed': 14, 'errors': 0, 'Recall_at_5': 1.0, 'MRR': 0.938, 'p50_ms': 16.6, 'p95_ms': 97.9, 'measured': 14, 'judge_requested': False}

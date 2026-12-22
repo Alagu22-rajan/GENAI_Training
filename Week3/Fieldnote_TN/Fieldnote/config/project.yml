@@ -1,0 +1,16 @@
+title: Tamil Nadu Scheme Finder
+hosts: [www.tn.gov.in, tn.gov.in]
+start: ['https://www.tn.gov.in/scheme_list.php?dep_id=Mg==']
+listing: /scheme_list.php
+detail: /scheme_details.php
+selector: "a[href*='scheme_details.php']"
+next: 'a[rel=next], a.next'
+limit: 250
+interval: 1
+model: sentence-transformers/all-MiniLM-L6-v2
+filters: [department, beneficiaries, benefit_type, district]
+relations:
+  department: [MANAGED_BY, Department]
+  beneficiaries: [BENEFITS, Beneficiary]
+  benefit_type: [PROVIDES, BenefitType]
+  sponsored_by: [SPONSORED_BY, Sponsor]

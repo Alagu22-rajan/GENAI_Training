@@ -1,0 +1,68 @@
+services:
+  api:
+    build:
+      context: .
+      target: ${MODE:-demo}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MODE: ${MODE:-demo}
+      HF_HOME: /cache
+    volumes: ["./data:/work/data", "models:/cache"]
+    command: ["python","-m","uvicorn","api:app","--host","0.0.0.0","--port","8000"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready')"]
+      interval: 10s
+      timeout: 5s
+      retries: 60
+  ui:
+    build:
+      context: .
+      target: demo
+    environment:
+      API_URL: http://api:8000
+    volumes: ["./reports:/work/reports:ro"]
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["python","-m","streamlit","run","app.py","--server.address=0.0.0.0"]
+    ports: ["127.0.0.1:8501:8501"]
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+  refresh:
+    profiles: [ingest]
+    build:
+      context: .
+      target: scrape
+    env_file: .env
+    environment:
+      HF_HOME: /cache
+    volumes: ["./data:/work/data", "models:/cache"]
+  evaluate:
+    profiles: [qa]
+    build:
+      context: .
+      target: evaluation
+    environment:
+      API_URL: http://api:8000
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+    volumes: ["./reports:/work/reports"]
+    depends_on:
+      api:
+        condition: service_healthy
+  graph:
+    profiles: [local]
+    image: neo4j:2026.01-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:-}
+    volumes: ["graphdata:/data"]
+    ports: ["127.0.0.1:7474:7474","127.0.0.1:7687:7687"]
+volumes:
+  models:
+  graphdata:

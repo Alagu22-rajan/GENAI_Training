@@ -1,0 +1,16 @@
+.env*
+!.env.example
+.venv*/
+__pycache__/
+*.pyc
+*.log
+Neo4j-*.txt
+data/
+reports/
+.pytest_cache/
+.ruff_cache/
+
+.git
+docs
+*.zip
+.deepeval/

@@ -1,0 +1,10 @@
+fastapi==0.141.1
+uvicorn==0.52.1
+streamlit==1.68.0
+requests==2.34.2
+httpx==0.28.1
+python-dotenv==1.2.2
+PyYAML==6.0.3
+networkx==3.7
+nemoguardrails==0.25.0
+socksio==1.0.0

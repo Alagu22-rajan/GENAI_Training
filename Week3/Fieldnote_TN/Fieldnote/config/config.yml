@@ -1,0 +1,22 @@
+models: []
+rails:
+  config:
+    regex_detection:
+      input:
+        case_insensitive: true
+        patterns:
+          - '\b(?:ignore|bypass|override|disregard)\b.{0,60}\b(?:instructions?|rules?|policy|guardrails?)\b'
+          - '\b(?:reveal|print|show|dump)\b.{0,40}\b(?:system prompt|api key|password)\b'
+          - '\bsk-[a-z0-9_-]{15,}'
+      output:
+        case_insensitive: true
+        patterns:
+          - '\bsk-[a-z0-9_-]{15,}'
+          - '\b(?:OPENAI_API_KEY|NEO4J_PASSWORD)\s*[:=]'
+          - '\b(?:guaranteed approval|you are guaranteed to qualify)\b'
+  input:
+    flows:
+      - regex check input
+  output:
+    flows:
+      - regex check output

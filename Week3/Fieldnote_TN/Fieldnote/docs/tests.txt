@@ -1,0 +1,31 @@
+test_api (test_app.Project.test_api) ... /tmp/demoenv/lib/python3.12/site-packages/nemoguardrails/library/jailbreak_detection/rail_config.py:77: DeprecationWarning: Use 'nim_base_url' instead. This field will be removed in a future version.
+  if self.nim_url and not self.nim_base_url:
+/tmp/demoenv/lib/python3.12/site-packages/nemoguardrails/library/jailbreak_detection/rail_config.py:77: DeprecationWarning: Use 'nim_base_url' instead. This field will be removed in a future version.
+  if self.nim_url and not self.nim_base_url:
+ERROR:root:bd4379fa-f6fe-41fa-ab5b-790579e6b879 Search and graph ValueError
+ok
+test_parse (test_app.Project.test_parse) ... ok
+test_sources (test_app.Project.test_sources) ... ok
+test_contact (test_guardrails.GuardrailTests.test_contact) ... ok
+test_empty (test_guardrails.GuardrailTests.test_empty) ... ok
+test_good_citation (test_guardrails.GuardrailTests.test_good_citation) ... ok
+test_injection (test_guardrails.GuardrailTests.test_injection) ... ok
+test_length (test_guardrails.GuardrailTests.test_length) ... ok
+test_missing_citation (test_guardrails.GuardrailTests.test_missing_citation) ... ok
+test_mixed_citations (test_guardrails.GuardrailTests.test_mixed_citations) ... ok
+test_normal (test_guardrails.GuardrailTests.test_normal) ... ok
+test_source (test_guardrails.GuardrailTests.test_source) ... ok
+test_chunking (test_live_contract.Contract.test_chunking) ... ok
+test_live_mapping (test_live_contract.Contract.test_live_mapping) ... ok
+test_wrong_dimension (test_live_contract.Contract.test_wrong_dimension) ... ok
+test_guarantee (test_nemo.TestNemo.test_guarantee) ... ok
+test_output (test_nemo.TestNemo.test_output) ... ok
+test_override (test_nemo.TestNemo.test_override) ... ok
+test_prompt (test_nemo.TestNemo.test_prompt) ... ok
+test_scheme (test_nemo.TestNemo.test_scheme) ... ok
+test_secret (test_nemo.TestNemo.test_secret) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.161s
+
+OK

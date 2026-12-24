@@ -1,0 +1,237 @@
+{
+  "name": "AI Slack Recipe Bot",
+  "nodes": [
+    {
+      "parameters": {
+        "trigger": [
+          "message"
+        ],
+        "channelId": {
+          "__rl": true,
+          "value": "C0CV4JSRJM9",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.slackTrigger",
+      "typeVersion": 1,
+      "position": [
+        -576,
+        -16
+      ],
+      "id": "15b3da43-a712-41e8-9c42-5e83e9c93c89",
+      "name": "Slack Trigger",
+      "webhookId": "6d1dc4db-3fe7-4c9c-800c-a92bcf23af5c",
+      "credentials": {
+        "slackApi": {
+          "id": "Vtcf7lbU8eiivFCJ",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "db082226-e441-4aa7-afaa-33c2686a1215",
+              "name": "recipe",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            },
+            {
+              "id": "ca11ea25-68db-4ebb-8b1b-bd01bce68f1b",
+              "name": "channel",
+              "value": "={{ $json.channel}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -112,
+        -16
+      ],
+      "id": "2736bc9c-6616-4867-8050-2827aae0eb48",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=You are a professional chef and friendly cooking assistant.\n\nRecipe requested by the user:\n{{ $json.recipe }}\n\nYour task is to provide a complete and practical recipe.\n\nInstructions:\n1. Identify the recipe and correct minor spelling mistakes.\n2. Provide ingredients with approximate quantities for 2 people.\n3. Provide simple step-by-step cooking instructions.\n4. Include preparation time and cooking time.\n5. Mention the difficulty level.\n6. Include one useful cooking tip.\n7. Use simple English suitable for beginners.\n8. Keep the response concise and suitable for Slack.\n9. Use Slack formatting with single asterisks for bold headings.\n10. If the input is empty, unclear or unrelated to cooking,\n    respond only with:\n    \"Please enter a valid recipe name. Example: Masala Dosa.\"\n\nFollow this output format:\n\n🍽️ *Recipe Name*\n\n👥 Servings: 2\n⏱️ Preparation Time:\n🔥 Cooking Time:\n📊 Difficulty:\n\n🛒 *Ingredients*\n\n• Ingredient – Quantity\n• Ingredient – Quantity\n\n👨‍🍳 *Cooking Instructions*\n\n1. First step\n2. Second step\n3. Continue until the dish is ready.\n\n💡 *Chef's Tip*\nProvide one useful cooking tip.\n\n😋 Enjoy your meal!",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        160,
+        -16
+      ],
+      "id": "6064d338-1dc5-42e1-9f7b-4f41d09abca2",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-4.1-mini",
+          "mode": "list",
+          "cachedResultName": "gpt-4.1-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        192
+      ],
+      "id": "68f7d214-bed9-411a-998d-b2ee5f318d0e",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "oQXz9sCo2ZQN3nWL",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "={{ $('Edit Fields').item.json.channel }}",
+          "mode": "id"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "includeLinkToWorkflow": false
+        }
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.7,
+      "position": [
+        512,
+        -16
+      ],
+      "id": "a6b61f31-afef-49fb-b5a3-30b83da57bff",
+      "name": "Send a message",
+      "webhookId": "966f6be2-449a-42b4-95dd-3726feafae4b",
+      "credentials": {
+        "slackApi": {
+          "id": "Vtcf7lbU8eiivFCJ",
+          "name": "Slack account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "25be9c4b-2b20-4d52-8129-7c6080fd34e5",
+              "leftValue": "={{ $json.bot_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notExists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        -352,
+        -16
+      ],
+      "id": "16f4e24e-4e1f-414d-8080-8cadfd96fc25",
+      "name": "Filter"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Slack Trigger": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d0865546-c156-4228-9c8e-f9734121d0bc",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4edd748167e4fe3c31c0b4a3b218b27e60c9585276dd2f5dee515e049838acc4"
+  },
+  "nodeGroups": [],
+  "id": "0dgF5RsTuDhgCgpW",
+  "tags": []
+}

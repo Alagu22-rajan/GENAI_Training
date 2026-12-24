@@ -1,0 +1,194 @@
+{
+  "name": "Automated Daily Test Execution Report.",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -816,
+        -160
+      ],
+      "id": "dbe7eb35-c7f6-4f39-b09d-0f0620f62777",
+      "name": "Start Execution"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1Ou_hsL-jQNr-gEZuuQnnpz4U-tVWY5df52i75yKLNiQ",
+          "mode": "list",
+          "cachedResultName": "Daily Test Execution Report",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Ou_hsL-jQNr-gEZuuQnnpz4U-tVWY5df52i75yKLNiQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "ExecutionData",
+          "mode": "name"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -576,
+        -160
+      ],
+      "id": "b9099375-aadc-49a0-9341-867f152fc6d7",
+      "name": "Fetch Test Execution Data",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "emJNCrm5jfeOeqHa",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().filter(item => item.json.Module);\n\n// Avoid sending empty emails\nif (rows.length === 0) {\n  return [];\n}\n\nlet total = 0;\nlet passed = 0;\nlet failed = 0;\nlet tableRows = \"\";\n\nfor (const item of rows) {\n  const data = item.json;\n\n  total += Number(data.Total);\n  passed += Number(data.Passed);\n  failed += Number(data.Failed);\n\n  tableRows += `\n    <tr>\n      <td>${data.Module}</td>\n      <td>${data.Total}</td>\n      <td style=\"color:green\">${data.Passed}</td>\n      <td style=\"color:red\">${data.Failed}</td>\n      <td>${data.Status}</td>\n    </tr>`;\n}\n\nconst percentage = total > 0\n  ? ((passed / total) * 100).toFixed(2)\n  : \"0.00\";\n\nconst date = $now.setZone('Asia/Kolkata').toFormat('dd-MM-yyyy');\n\nconst subject = `Daily Test Execution Report - ${date}`;\n\nconst body = `\n<div style=\"font-family:Arial;color:#263238\">\n\n<h2 style=\"color:#1565C0\">Automation Execution Report</h2>\n\n<p>Hi Team,</p>\n<p>Please find today's automation execution summary.</p>\n\n<h3>Execution Summary</h3>\n\n<p>\n<b>Execution Date:</b> ${date}<br>\n<b>Total Test Cases:</b> ${total}<br>\n<b style=\"color:green\">Passed:</b> ${passed}<br>\n<b style=\"color:red\">Failed:</b> ${failed}<br>\n<b>Pass Percentage:</b> ${percentage}%\n</p>\n\n<h3>Module-wise Execution Results</h3>\n\n<table border=\"1\" cellpadding=\"10\" cellspacing=\"0\"\nstyle=\"border-collapse:collapse;text-align:center\">\n\n<tr style=\"background-color:#1565C0;color:white\">\n<th>Module</th>\n<th>Total</th>\n<th>Passed</th>\n<th>Failed</th>\n<th>Status</th>\n</tr>\n\n${tableRows}\n\n<tr style=\"background-color:#E3F2FD;font-weight:bold\">\n<td>Total</td>\n<td>${total}</td>\n<td>${passed}</td>\n<td>${failed}</td>\n<td>${percentage}% Passed</td>\n</tr>\n\n</table>\n\n<p>Regards,<br>\n<b>QA Automation Team</b></p>\n\n<p style=\"color:gray;font-size:12px\">\nThis is an automatically generated email using n8n.\n</p>\n\n</div>`;\n\nreturn [{\n  json: {\n    subject,\n    body,\n    total,\n    passed,\n    failed,\n    percentage\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -320,
+        -160
+      ],
+      "id": "deaa50a0-4bae-4511-9fb4-2c98b3bfba6d",
+      "name": "Generate HTML Execution Report"
+    },
+    {
+      "parameters": {
+        "sendTo": "alagurajan2014@gmail.com",
+        "subject": "={{ $json.subject }}",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -96,
+        -160
+      ],
+      "id": "2c0bc639-e927-41fd-8dff-a077f4c69a14",
+      "name": "Send Execution Report",
+      "webhookId": "a4c5dbed-ba06-429d-8798-e8453cdd5498",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "aR7VDFJooRP4p2tx",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "Sends the dynamically generated HTML execution report to the configured recipient using Gmail OAuth 2.0 authentication.",
+        "height": 128,
+        "width": 208
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -144,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "05899e82-a1f8-476d-92dd-cb48b30b9308",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Consolidates execution records, calculates total, passed, failed and pass percentage, validates empty input and dynamically generates a colour-coded HTML email report.",
+        "height": 112,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -384,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "ea5b53f5-5ee3-4e84-8a91-6bdad5e3f860",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "Retrieves module-wise test execution results from Google Sheets using OAuth 2.0 authentication and converts spreadsheet rows into JSON items.",
+        "height": 128,
+        "width": 176
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -608,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "26e50cc3-0e5d-4099-9e28-1f918fe19797",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "Initiates the automation workflow manually for on-demand test execution reporting.",
+        "height": 128,
+        "width": 176
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -848,
+        -320
+      ],
+      "typeVersion": 1,
+      "id": "1eb43f0a-fb10-4fcc-bd68-5db6c85d84ee",
+      "name": "Sticky Note3"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Start Execution": {
+      "main": [
+        [
+          {
+            "node": "Fetch Test Execution Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Test Execution Data": {
+      "main": [
+        [
+          {
+            "node": "Generate HTML Execution Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate HTML Execution Report": {
+      "main": [
+        [
+          {
+            "node": "Send Execution Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "d8e34ee4-b6c1-4ad2-a16b-c7642bc8ef8c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4edd748167e4fe3c31c0b4a3b218b27e60c9585276dd2f5dee515e049838acc4"
+  },
+  "nodeGroups": [],
+  "id": "QrhA89346chhds3t",
+  "tags": []
+}

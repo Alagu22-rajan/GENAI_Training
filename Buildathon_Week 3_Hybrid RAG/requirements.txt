@@ -1,0 +1,28 @@
+# PaddyAI_FAISS | CPython 3.12 x64 | CPU
+--only-binary=:all:
+numpy==2.3.5
+scipy==1.17.0
+streamlit==1.69.0
+openai==3.76.1
+python-dotenv==1.2.2
+scikit-learn==1.8.0
+networkx==3.7
+graphviz==0.21
+requests==2.34.2
+lxml==6.1.1
+rank-bm25==0.2.2
+faiss-cpu==1.16.1
+onnxruntime==1.32.0
+tokenizers==0.22.2
+
+# Windows CMD | run inside the existing PaddyAI_FAISS folder
+# Stop Streamlit (Ctrl+C) and close Python terminals using this environment.
+# Use the project's Python directly to avoid installing into another environment.
+# .venv\Scripts\python.exe -m pip install --no-cache-dir --force-reinstall --only-binary=:all: --no-deps numpy==2.3.5
+# .venv\Scripts\python.exe -m pip install -r requirements.txt
+# .venv\Scripts\python.exe -m pip check
+# .venv\Scripts\python.exe -c "import numpy, faiss, onnxruntime, sklearn; print(numpy.__version__, numpy.__file__)"
+# .venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+#
+# This file installs Python packages only. Keep .env, .model and schemes.md.
+# FAISS and ONNX Runtime use CPU wheels. Model files download on first use.
